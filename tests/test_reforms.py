@@ -1,15 +1,6 @@
 """Tests for reform definitions."""
 
-import os
-
-import pytest
 from policyengine_uk.system import system
-
-# Skip tests that require HuggingFace token (for microsimulation data)
-requires_hf_token = pytest.mark.skipif(
-    not os.environ.get("HUGGING_FACE_TOKEN"),
-    reason="Requires HUGGING_FACE_TOKEN for microsimulation data",
-)
 
 
 class TestPreAutumnBudgetBaseline:
@@ -262,17 +253,22 @@ class TestDividendTaxIncrease:
         # Reform parameter_changes is empty (uses new rates from policyengine-uk)
         assert reform.parameter_changes == {}
 
-    @requires_hf_token
     def test_baseline_modifier_sets_pre_budget_rates(self):
         """Baseline simulation modifier correctly sets pre-budget rates."""
-        from policyengine_uk import Microsimulation
+        from policyengine_uk import Simulation
 
         from uk_budget_data.reforms import get_reform
 
         reform = get_reform("dividend_tax_increase_2pp")
 
-        # Create a simulation and apply the baseline modifier
-        sim = Microsimulation()
+        # The modifier only changes parameters, so one household is enough
+        sim = Simulation(
+            situation={
+                "people": {"adult": {"age": {2027: 40}}},
+                "benunits": {"benunit": {"members": ["adult"]}},
+                "households": {"household": {"members": ["adult"]}},
+            }
+        )
         reform.baseline_simulation_modifier(sim)
 
         div = sim.tax_benefit_system.parameters.gov.hmrc.income_tax.rates
