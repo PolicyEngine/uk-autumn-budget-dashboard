@@ -4,6 +4,7 @@ import Script from 'next/script';
 
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import { DROP_OLD_PERSONAL_PARAM } from '../utils/oldPersonalLinks';
 
 const TITLE = 'UK Autumn Budget 2025 dashboard';
 const DESCRIPTION =
@@ -27,6 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: DROP_OLD_PERSONAL_PARAM }} />
         <link
           rel="stylesheet"
           href="https://unpkg.com/@policyengine/design-system/dist/tokens.css"

@@ -169,9 +169,6 @@ function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
 
-    // Preserve personal impact data if present
-    const personalParam = params.get("personal");
-
     if (activeTab === "personal") {
       params.set("tab", "personal");
       params.delete("policies");
@@ -182,11 +179,6 @@ function App() {
       } else {
         params.delete("policies");
       }
-    }
-
-    // Re-add personal param if it was there
-    if (personalParam) {
-      params.set("personal", personalParam);
     }
 
     const newUrl = params.toString()
